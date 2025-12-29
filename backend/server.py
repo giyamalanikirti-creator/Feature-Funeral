@@ -381,10 +381,15 @@ Be professional and data-driven."""
             }
         }
     
+    # Handle stakeholder_summary if it comes as list or string
+    stakeholder_summary = plan_data.get('stakeholder_summary', '')
+    if isinstance(stakeholder_summary, list):
+        stakeholder_summary = '\n'.join(stakeholder_summary)
+    
     plan_obj = SunsetPlan(
         feature_id=feature_id,
         funeral_dossier=plan_data.get('funeral_dossier', ''),
-        stakeholder_summary=plan_data.get('stakeholder_summary', ''),
+        stakeholder_summary=stakeholder_summary,
         sunset_playbook=plan_data.get('sunset_playbook', {})
     )
     
